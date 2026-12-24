@@ -2,6 +2,7 @@ name: Release
 
 permissions:
     contents: write
+    issues: write
 
 on:
     push:
@@ -101,6 +102,23 @@ jobs:
               with:
                   repository: hitman-rs/simple-mod-framework
                   token: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Close 7-Zip recommendation issue
+              if: ${{ vars.USE_7Z == 'true' }}
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              shell: bash
+              run: |
+                  set -euo pipefail
+
+                  gh issue list \
+                      --state open \
+                      --limit 100 \
+                      --json number,title \
+                      --jq '.[] | select(.title == "Enable 7-Zip compression to reduce filesize") | .number' |
+                      while read -r issue; do
+                          gh issue close "$issue"
+                      done
 
             - name: Set up 7-Zip
               if: ${{ steps.newVersion.outputs.new-release-version }}
@@ -220,6 +238,30 @@ jobs:
               if: ${{ steps.newVersion.outputs.new-release-version }}
               run: |
                   7z a -r mod.framework.${{ vars.USE_7Z == 'true' && '7z' || 'zip' }} * -xr@.modignore "-x!.modignore" "-x!.git" "-x!.github" "-x!.gitattributes" "-x!.gitignore"
+
+            - name: Recommend 7-Zip for large ZIP
+              if: ${{ steps.newVersion.outputs.new-release-version && vars.USE_7Z != 'true' }}
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              shell: bash
+              run: |
+                  set -euo pipefail
+
+                  if [ "$(stat -c %s mod.framework.zip)" -le $((30 * 1024 * 1024)) ]; then
+                      exit 0
+                  fi
+
+                  open_issues="$(gh issue list \
+                      --state open \
+                      --limit 100 \
+                      --json title \
+                      --jq 'map(select(.title == "Enable 7-Zip compression to reduce filesize")) | length')"
+
+                  if [ "$open_issues" -eq 0 ]; then
+                      gh issue create \
+                          --title "Enable 7-Zip compression to reduce filesize" \
+                          --body "The generated \`mod.framework.zip\` is larger than 30 MB. You can set the repository variable \`USE_7Z\` to \`true\` to use 7-Zip compression and reduce the download size for users. SMF supports this format natively, so users won't need to do anything special. This issue will close automatically when 7-Zip is enabled."
+                  fi
 
             - name: Release
               if: ${{ steps.newVersion.outputs.new-release-version }}
