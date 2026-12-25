@@ -113,17 +113,13 @@ You can configure this further with the following variables:
 - `NEXUS_ARCHIVE_EXISTING_VERSION`: set to `true` to automatically archive older versions of the mod (disabled by default)
 - `NEXUS_SHOW_REQUIREMENTS_POPUP`: set to `true` to show users the requirements popup before downloading the mod from the Nexus Mods website (disabled by default)
 
-#### Excluding files from the mod ZIP
+#### Excluding files from the mod ZIP/7z
 
-The `.modignore` file in the root of the mod can be used to exclude files from the final ZIP that users download. For example, you could add a `*.psd` entry to exclude all Photoshop source files, reducing the mod's filesize.
+The `.modignore` file in the root of the mod can be used to exclude files from the final ZIP/7z that users download. For example, you could add a `*.psd` entry to exclude all Photoshop source files, reducing the mod's filesize.
 
 #### Formatter
 
 The initial setup command installs a pre-commit hook that runs the Biome formatter. The configuration for this is located in the `.github` folder - you can customise it as you wish.
-
-#### 7-Zip file format
-
-If your mod contains a lot of content and would benefit from the improved compression of the 7-Zip format, you can set the `USE_7Z` repository variable to `true` to automatically create and upload 7z files instead of ZIPs.
 
 #### Updating the template
 
