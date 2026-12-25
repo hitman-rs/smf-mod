@@ -280,7 +280,7 @@ jobs:
                   NEXUS_MOD_ID: ${{ vars.NEXUS_MOD_ID }}
                   NEXUS_FILE_ID: ${{ vars.NEXUS_FILE_ID }}
               if: ${{ steps.newVersion.outputs.new-release-version && env.NEXUS_API_KEY != '' && env.NEXUS_MOD_ID != '' && env.NEXUS_FILE_ID != '' }}
-              uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2
+              uses: Nexus-Mods/upload-action@63b8e77630af2d367f4c5bb27a5f5f926485d427
               with:
                   api_key: ${{ secrets.NEXUS_API_KEY }}
                   file_id: ${{ vars.NEXUS_FILE_ID }}
@@ -293,3 +293,4 @@ jobs:
                   changelog: ${{ steps.changelog.outputs.changes }}
                   archive_existing_version: ${{ vars.NEXUS_ARCHIVE_EXISTING_VERSION || false }}
                   show_requirements_pop_up: ${{ vars.NEXUS_SHOW_REQUIREMENTS_POPUP || false }}
+                  allow_mod_manager_download: false
