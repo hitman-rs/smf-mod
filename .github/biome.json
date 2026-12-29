@@ -7,7 +7,8 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"ignoreUnknown": false
+		"ignoreUnknown": false,
+		"maxSize": 104857600
 	},
 	"formatter": {
 		"enabled": true,
@@ -17,7 +18,7 @@
 		"lineWidth": 75,
 		"attributePosition": "auto",
 		"bracketSpacing": true,
-		"expand": "auto",
+		"expand": "always",
 		"useEditorconfig": true
 	},
 	"linter": {
